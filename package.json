@@ -1,0 +1,25 @@
+{
+  "name": "chaincert",
+  "version": "1.0.0",
+  "description": "ChainCert - Blockchain-Based Certificate Verification System (local demo)",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm install --prefix backend && npm install --prefix frontend && npm run compile && npm run samples",
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "backend": "npm start --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "start": "node scripts/start-all.js",
+    "samples": "node scripts/generate-samples.js",
+    "seed": "node scripts/seed.js",
+    "test:contract": "hardhat test",
+    "test:backend": "hardhat compile && npm test --prefix backend",
+    "test": "npm run test:contract && npm run test:backend"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "jspdf": "^2.5.2"
+  }
+}
